@@ -4,18 +4,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/** Observer pattern: the Subject. Holds the business logic for orders. */
-public class OrderManager {
+/** Observer pattern: the ConcreteSubject. Holds the business logic for orders. */
+public class OrderManager extends OrderSubject {
     private final List<Order> orders = new ArrayList<>();
-    private final List<OrderObserver> observers = new ArrayList<>();
     private int nextId = 1;
-
-    public void addObserver(OrderObserver o) { observers.add(o); }
-    public void removeObserver(OrderObserver o) { observers.remove(o); }
-
-    public void notifyObservers(Order order) {
-        for (OrderObserver o : observers) o.update(order);
-    }
 
     public Order addOrder(Order order) {
         order.setId(nextId++);
@@ -24,7 +16,7 @@ public class OrderManager {
         return order;
     }
 
-    /** Moves the order to the next status. Returns false if it is already SERVED. */
+    /** Moves the order to the next status (up to SERVED). PAID is reached only by payOrder(). */
     public boolean advanceStatus(int id) {
         Order order = findById(id);
         OrderStatus next = order.getStatus().next();
@@ -34,14 +26,7 @@ public class OrderManager {
         return true;
     }
 
-    public Order findById(int id) {
-        for (Order o : orders) if (o.getId() == id) return o;
-        throw new IllegalArgumentException("No order with id " + id);
-    }
-
-    public List<Order> getOrders() { return Collections.unmodifiableList(orders); }
-    
-    
+    /** Pays a SERVED order with the given strategy. Returns the change to give back. */
     public double payOrder(int id, PaymentStrategy strategy, double amountGiven) {
         Order order = findById(id);
         if (order.getStatus() != OrderStatus.SERVED)
@@ -51,4 +36,11 @@ public class OrderManager {
         notifyObservers(order);
         return change;
     }
+
+    public Order findById(int id) {
+        for (Order o : orders) if (o.getId() == id) return o;
+        throw new IllegalArgumentException("No order with id " + id);
+    }
+
+    public List<Order> getOrders() { return Collections.unmodifiableList(orders); }
 }

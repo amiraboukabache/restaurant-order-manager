@@ -12,9 +12,9 @@ public class OrderController {
         this.manager = manager;
         this.view = view;
         // Observer pattern: register every observer once, at startup
-        this.manager.addObserver(new ChefObserver());
-        this.manager.addObserver(new WaiterObserver());
-        this.manager.addObserver(new ClientObserver());
+        this.manager.attach(new ChefObserver());
+        this.manager.attach(new WaiterObserver());
+        this.manager.attach(new ClientObserver());
     }
 
     public void start() {
