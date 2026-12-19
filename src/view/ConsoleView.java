@@ -62,12 +62,11 @@ public class ConsoleView {
     public void showMessage(String msg) { System.out.println(msg); }
 
     public void showOrder(Order o) {
-        System.out.printf("Order #%d | Table %d | %s | %s | %s%n",
-                o.getId(), o.getTableNumber(), o.getCustomerName(),
-                o.getStatus(), o.getPricingName());
+        System.out.printf("Order #%d | Table %d | %s | %s%n",
+                o.getId(), o.getTableNumber(), o.getCustomerName(), o.getStatus());
         for (MenuItem i : o.getItems())
             System.out.printf("   - %-40s %6.2f%n", i.getName(), i.getPrice());
-        System.out.printf("   Subtotal: %.2f   TOTAL: %.2f%n", o.getSubtotal(), o.getTotal());
+        System.out.printf("   TOTAL: %.2f%n", o.getTotal());
     }
 
     public void showOrders(List<Order> orders) {

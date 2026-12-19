@@ -43,7 +43,6 @@ public class OrderController {
                 .table(view.readInt("Table number: "))
                 .customer(view.readString("Customer name: "));
 
-
         boolean more = true;
         while (more) {
             view.showBaseItems();
@@ -58,19 +57,13 @@ public class OrderController {
         manager.addOrder(builder.build()); // observers are notified here
     }
 
-
     private MenuItem createBaseItem(int choice) {
-        String type = switch (choice) {
-            case 1 -> "pizza";
-            case 2 -> "burger";
-            case 3 -> "drink";
-            default -> null;
+        return switch (choice) {
+            case 1 -> new Pizza();
+            case 2 -> new Burger();
+            case 3 -> new Drink();
+            default -> { view.showMessage("  Invalid item."); yield null; }
         };
-        if (type == null) {
-            view.showMessage("  Invalid item.");
-            return null;
-        }
-        return MenuItemFactory.create(type);
     }
 
     private MenuItem decorate(MenuItem item) {
@@ -89,14 +82,15 @@ public class OrderController {
 
     private void handleAdvanceStatus() {
         int id = view.readInt("Order id: ");
-        if (!manager.advanceStatus(id)) view.showMessage("Order #" + id + " cannot advance further (SERVED orders are paid with option 5).");
+        if (!manager.advanceStatus(id))
+            view.showMessage("Order #" + id + " cannot advance further (SERVED orders are paid with option 5).");
     }
 
     private void handleShowTotal() {
         Order o = manager.findById(view.readInt("Order id: "));
-        view.showMessage(String.format("Order #%d total: %.2f (%s)", o.getId(), o.getTotal()));
+        view.showMessage(String.format("Order #%d total: %.2f", o.getId(), o.getTotal()));
     }
-    
+
     private void handlePay() {
         Order o = manager.findById(view.readInt("Order id: "));
         if (o.getStatus() != OrderStatus.SERVED) {
@@ -107,6 +101,7 @@ public class OrderController {
         view.showPaymentOptions();
         int c = view.readInt("  Choose payment: ");
 
+        // Strategy pattern: the controller only picks the strategy
         PaymentStrategy strategy = switch (c) {
             case 1 -> new CashPayment();
             case 2 -> new CardPayment();
@@ -120,7 +115,4 @@ public class OrderController {
         double change = manager.payOrder(o.getId(), strategy, given);
         view.showMessage(String.format("Order #%d paid by %s. Change: %.2f", o.getId(), strategy.getName(), change));
     }
-    
-    
-    
 }
