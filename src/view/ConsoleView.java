@@ -41,10 +41,6 @@ public class ConsoleView {
         System.out.println("  Extras: 1) Extra cheese  2) Extra sauce  3) Large size  0) Done");
     }
 
-    public void showPricingOptions() {
-        System.out.println("  Pricing: 1) Normal  2) Happy hour (-20%)  3) Student (-10%)");
-    }
-
     public int readInt(String prompt) {
         while (true) {
             System.out.print(prompt);
