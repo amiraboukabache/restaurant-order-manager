@@ -11,4 +11,4 @@ Compile and run (Java 14+):
 | Builder   | Creational | OrderBuilder, Order |
 | Decorator | Structural | MenuItem, Pizza/Burger/Drink, ItemDecorator, ExtraCheese/ExtraSauce/LargeSize |
 | Observer  | Behavioral | OrderManager (subject), OrderObserver, ChefObserver, WaiterObserver, ClientObserver |
-| Strategy  | Behavioral | PricingStrategy, NoDiscount, HappyHourDiscount, StudentDiscount (used by Order) |
+| Strategy  | Behavioral | PaymentStrategy, CashPayment, CardPayment |
